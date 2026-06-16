@@ -90,14 +90,14 @@ wheels = [
 
 [[package]]
 name = "airwer"
-version = "0.2.1"
+version = "0.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jiwer", marker = "sys_platform == 'linux'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0b/cd/197d4b4f12f5dc8670118814d487a80c17dbfb896abfdff02a74db657107/airwer-0.2.1.tar.gz", hash = "sha256:80c7e88346a0a74d01e1757ddbb9d6739bf0b4152562bd69ea38b8b680155abf", size = 84077, upload-time = "2026-06-01T23:28:54.233Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/78/ce3119aed2600e16e7ffca20f3c247c0c7a7bff80f5e3f0db3128d67c142/airwer-0.2.4.tar.gz", hash = "sha256:f322f4d5582a894e310196442945f6c6ab2cc32aa5f0f4c2786c7153c1fe4d3e", size = 89404, upload-time = "2026-06-16T18:29:30.043Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/29/36/7a72deb7c4c314316bcd733ae88122b492c9e6deb797a685d5ac7375aa52/airwer-0.2.1-py3-none-any.whl", hash = "sha256:46ed90ee468f595342830c6b83e18d09034c7164b9e2ba1c5ccc395d3efedd92", size = 19107, upload-time = "2026-06-01T23:28:52.987Z" },
+    { url = "https://files.pythonhosted.org/packages/08/bf/45f87b164be43c045b028e4f0ec4c6b83d2bf06293ec7da6d7ae40de86dc/airwer-0.2.4-py3-none-any.whl", hash = "sha256:3724ee6baa487637f8701c72a84937fb1f079a18bd9242b34b451fd95c2096ce", size = 21747, upload-time = "2026-06-16T18:29:28.472Z" },
 ]
 
 [[package]]
@@ -2200,7 +2200,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "airwer", specifier = ">=0.2" },
+    { name = "airwer", specifier = ">=0.2.4" },
     { name = "datasets", specifier = ">=4.8" },
     { name = "fastapi", specifier = ">=0.136.3" },
     { name = "filelock", specifier = ">=3.13" },
