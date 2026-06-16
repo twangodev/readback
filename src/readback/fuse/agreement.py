@@ -5,6 +5,8 @@ from itertools import combinations
 
 import airwer
 
+from readback.normalize import CONFIG
+
 AGREEMENT_TOLERANCE = 0.2
 
 
@@ -22,7 +24,7 @@ def agreement(hypotheses: list[str]) -> AgreementResult:
     similarities = []
     edges: dict[int, set[int]] = {i: set() for i in range(n)}
     for i, j in combinations(range(n), 2):
-        similarity = airwer.agreement(hypotheses[i], hypotheses[j])
+        similarity = airwer.agreement(hypotheses[i], hypotheses[j], CONFIG)
         similarities.append(similarity)
         if (1.0 - similarity) <= AGREEMENT_TOLERANCE:
             edges[i].add(j)

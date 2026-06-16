@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 import airwer
 
+from readback.normalize import CONFIG
+
 NULL = ""
 
 
@@ -14,7 +16,7 @@ class RoverResult:
 
 
 def rover(hypotheses: list[str], weights: list[float] | None = None) -> RoverResult:
-    sequences = [airwer.normalize(h).split() for h in hypotheses]
+    sequences = [airwer.normalize(h, CONFIG).split() for h in hypotheses]
     if not sequences:
         return RoverResult(text="", confidence=1.0)
     if weights is None:

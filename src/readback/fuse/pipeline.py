@@ -8,6 +8,7 @@ from readback.fuse.confidence import confidence_score
 from readback.fuse.rover import rover
 from readback.fuse.tier import Tier, classify
 from readback.models.base import Hypothesis
+from readback.normalize import CONFIG
 from readback.schema import Label
 
 NO_SPEECH_THRESHOLD = 0.6
@@ -22,7 +23,7 @@ def fuse_clip(
     advisory: list[Hypothesis] | None = None,
 ) -> Label:
     voting_text = tuple(h.text for h in voting)
-    normalized = [airwer.normalize(text) for text in voting_text]
+    normalized = [airwer.normalize(text, CONFIG) for text in voting_text]
     blanks = sum(1 for text in normalized if not text)
     acoustic = [h.no_speech for h in voting if h.no_speech is not None]
     non_speech = blanks * 2 >= len(voting) or any(
@@ -44,7 +45,7 @@ def fuse_clip(
 
     advisory_disagree = None
     if advisory:
-        advisory_disagree = 1.0 - airwer.agreement(fused.text, advisory[0].text)
+        advisory_disagree = 1.0 - airwer.agreement(fused.text, advisory[0].text, CONFIG)
 
     confidence = confidence_score(agree.score, fused.confidence, advisory_disagree)
 
